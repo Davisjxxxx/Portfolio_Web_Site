@@ -4,7 +4,7 @@
     "title": "Nova Origins",
     "status": "Website",
     "category": "Web Apps",
-    "summary": "Explore a live sky signal, or preview three investigations across deep time: The Cosmos, Earth & Life, and Human Origins & Civilizations.",
+    "summary": "Explore a live sky signal and three investigations across deep time: The Cosmos, Earth & Life, and Human Origins & Civilizations.",
     "tags": [
       "Data visualization",
       "Research interfaces",
@@ -18,7 +18,7 @@
         "Research interfaces",
         "Source traceability"
       ],
-      "progress": "The signal field, source map, and black-hole research program are live on Nova Origins. Ancient Civilizations is planned for the main site. You can try its fossil image study here in the portfolio."
+      "progress": "The signal field, source map, and black-hole research program are live on Nova Origins. The Ancient Civilizations research archive is active, with deep-human-history records, UK lidar benchmarks, a discovery workbench and a historical sky explorer; it is not yet a live Nova route. You can try its fossil study and lidar survey here."
     },
     "url": "https://nova-origins.com/",
     "action": {
@@ -27,52 +27,107 @@
     }
   },
   {
-    "id": "gooci",
-    "title": "GOOCI Receipts",
-    "status": "Website",
-    "category": "Web Apps",
-    "summary": "Follow a corporate claim to the receipt that supports it.",
+    "id": "quest-critters",
+    "title": "QuestCritter",
+    "category": "Mobile app",
+    "topics": ["Games"],
+    "status": "Family playtest",
+    "summary": "Care for Blue, the family dog, play together, and turn parent-approved quests into stars for real-world rewards.",
     "tags": [
-      "Evidence design",
-      "Data provenance",
-      "Web interfaces"
+      "Game design",
+      "Local-first sync",
+      "On-device speech",
+      "Hardware prototyping"
     ],
     "details": {
-      "useCase": "Make a corporate claim inspectable by showing its supporting evidence and coverage limits.",
-      "role": "Designed the web experience around source-backed corporate intelligence.",
+      "useCase": "Give a child a calm, picture-led game where pet care is always free and rewards stay in a grown-up’s hands.",
+      "role": "Designed and built the tablet game, parent dashboard and local family service. Defined the care and star rules, added spoken prompts, and built the Three.js pet runtime for the cat cast and Blue, the family dog. Wrote the sync contract for the planned handheld.",
       "stack": [
-        "Evidence design",
-        "Data provenance",
-        "Web interfaces"
+        "JavaScript + Three.js",
+        "Android WebView",
+        "Python + SQLite",
+        "ESP32-S3 target"
       ],
-      "progress": "The public website is at goociusa.com. The portfolio exercise uses a fictional receipt."
+      "progress": "Build 151 runs on the family tablet with seven playable pets, including Blue the dog, free care and play, spoken quest prompts, a six-round toy match and a parent dashboard. Parent changes made offline reconcile when the child reopens the game. The handheld board, case fit and buttons remain pre-hardware work."
     },
-    "url": "https://goociusa.com/",
+    "exhibit": {
+      "action": "Meet Blue",
+      "instruction": "Meet Blue, the family dog. These portfolio illustrations use the game’s 3D render and room palette; care and play never cost stars.",
+      "cover": "assets/quest-critters-cover.webp",
+      "states": [
+        {
+          "label": "Play",
+          "image": "assets/quest-critters-play.webp",
+          "alt": "Blue, a grey and white dog, stands beside a purple ball in a lavender room.",
+          "text": "Blue takes out a favorite toy while the child watches. The child can join or pass; an unattended pet settles after one invitation."
+        },
+        {
+          "label": "Feed",
+          "image": "assets/quest-critters-feed.webp",
+          "alt": "Blue stands beside a purple bowl of kibble on the rug.",
+          "text": "After three completed play activities, Blue can ask for a meal. Finishing it satisfies the pet without spending stars."
+        },
+        {
+          "label": "Rest",
+          "image": "assets/quest-critters-rest.webp",
+          "alt": "Blue stands beside a round moon bed in a lavender room.",
+          "text": "Care stays available whether or not a quest was finished. A missed chore never makes Blue suffer or lose affection."
+        }
+      ]
+    },
     "action": {
-      "label": "Trace a claim →",
-      "href": "#lab-evidence"
-    }
+      "label": "Run the care loop →",
+      "href": "#lab-critters"
+    },
+    "inDevelopment": true
   },
   {
     "id": "hire-one",
     "title": "Hire One",
     "status": "Website",
     "category": "Web Apps",
-    "summary": "Change a workflow and see how much time its human review takes.",
+    "summary": "Small, draft-only AI workflows for small businesses — proposals, client follow-ups and social posts that always stop for human approval.",
     "tags": [
       "Workflow design",
       "Web interfaces",
-      "Cloudflare Pages"
+      "Cloudflare Pages",
+      "Human-in-the-loop drafts"
     ],
     "details": {
-      "useCase": "Turn a recurring business task into a workflow that can be discussed in a discovery session.",
-      "role": "Built the discovery website and its intake experience.",
+      "useCase": "Give small-business owners back the repetitive evening admin that is too small to hire for and too constant to ignore: proposal drafts from call notes, client recaps and follow-ups, and social posts in the owner’s own voice.",
+      "role": "Designed and built the discovery website, booking intake experience, Cloudflare Pages Functions lead-capture API and Supabase storage.",
       "stack": [
         "Workflow design",
         "Web interfaces",
-        "Cloudflare Pages"
+        "Cloudflare Pages",
+        "Human-in-the-loop drafts"
       ],
-      "progress": "The portfolio includes a workload calculator with illustrative inputs. Visit gethireone.com for Hire One."
+      "progress": "Live at gethireone.com for 15-minute small-business discovery conversations. The portfolio includes a workload estimator with illustrative inputs."
+    },
+    "exhibit": {
+      "action": "Inspect the website & solution",
+      "instruction": "Explore the Hire One website and how its draft-only AI employee solution works. Every workflow stops at a draft for human review.",
+      "cover": "assets/hire-one-cover.webp",
+      "states": [
+        {
+          "label": "Website",
+          "image": "assets/hire-one-website.webp",
+          "alt": "The Hire One website hero reads: You didn’t start a business to spend Sunday writing follow-up emails, over a warm evening family dinner scene with a button to book a 15-minute conversation.",
+          "text": "The public discovery site opens with a no-pitch 15-minute conversation so small-business owners get an honest read on what is worth automating — and what shouldn’t be."
+        },
+        {
+          "label": "The solution",
+          "image": "assets/hire-one-solution.webp",
+          "alt": "The Hire One solution section explains what an AI employee actually is and shows an example proposal drafted from discovery call notes, marked Waiting for your approval.",
+          "text": "Each workflow handles one narrow recurring job — such as turning messy call notes into a formatted proposal in the owner’s own template, structure, pricing and voice."
+        },
+        {
+          "label": "Draft-only review",
+          "image": "assets/hire-one-guardrail.webp",
+          "alt": "Hire One shows a social post draft waiting for approval above a highlighted guardrail stating: Nothing sends on its own. Every one of these stops at a draft.",
+          "text": "Nothing sends on its own. Proposals, call recaps, follow-ups and social posts all stop at a draft so the owner reviews, edits and stays in control."
+        }
+      ]
     },
     "url": "https://gethireone.com/",
     "action": {
@@ -119,6 +174,137 @@
           "image": "assets/slp-match.webp",
           "alt": "A wagon prompt appears above two picture choices, a star and a wagon.",
           "text": "The child chooses between the star and the wagon. A picture match practices recognition separately from saying the word."
+        }
+      ]
+    },
+    "inDevelopment": true
+  },
+  {
+    "id": "ancient-civilizations",
+    "title": "Ancient Civilizations",
+    "category": "Research tools",
+    "topics": ["Archaeology", "Lidar"],
+    "status": "Active research",
+    "summary": "Follow a lidar survey from hillshade to candidate features, with the evidence and uncertainty attached.",
+    "tags": [
+      "Evidence design",
+      "Lidar analysis",
+      "Research interfaces",
+      "Source provenance"
+    ],
+    "details": {
+      "useCase": "Keep evidence, models, and speculation separate while testing whether lidar can surface archaeological features at known UK hillforts.",
+      "role": "Built the evidence-governed research archive, lidar detector comparisons, review workbench, historical sky explorer, and source-linked findings store. The archive keeps measured evidence separate from model output.",
+      "stack": [
+        "Python",
+        "Lidar / DEM analysis",
+        "SQLite",
+        "Evidence research agent"
+      ],
+      "progress": "The archive now carries deep-human-history source records, Early Americas assessments, detector v3 benchmarks at Danebury, Maiden Castle and Old Sarum, a discovery workbench, and historical sky validation. The public portfolio uses UK reference imagery only; Minnesota candidate locations remain private."
+    },
+    "exhibit": {
+      "action": "Inspect the survey",
+      "instruction": "Compare a hillshade, the detector output, and the manual reference at Maiden Castle. Candidate lines are model outputs, not confirmed discoveries.",
+      "cover": "assets/ancient-civilizations-cover.webp",
+      "states": [
+        {
+          "label": "Hillshade",
+          "image": "assets/ancient-civilizations-hillshade.webp",
+          "alt": "A hillshade of Maiden Castle showing concentric ramparts around the hillfort interior.",
+          "text": "The hillshade makes the earthworks visible. It is the measured terrain surface, not an interpretation."
+        },
+        {
+          "label": "Detector v3",
+          "image": "assets/ancient-civilizations-detector.webp",
+          "alt": "Color-coded detector lines trace the ramparts and interior features of Maiden Castle.",
+          "text": "Detector v3 proposes candidate lines along the ramparts and interior. The archive labels them as model output."
+        },
+        {
+          "label": "Reference",
+          "image": "assets/ancient-civilizations-reference.webp",
+          "alt": "Reference outlines over Maiden Castle show green and yellow comparison areas.",
+          "text": "The manual reference gives reviewers a comparison. Agreement supports a candidate; it does not confirm what the feature is."
+        }
+      ]
+    },
+    "action": {
+      "label": "Inspect a lidar survey →",
+      "href": "#lab-lidar"
+    },
+    "inDevelopment": true
+  },
+  {
+    "id": "cortex",
+    "title": "Cortex",
+    "category": "AI & Agents",
+    "status": "Closure candidate",
+    "summary": "Trace how an AI agent’s intent becomes an authorized action — or fails closed before it can.",
+    "tags": [
+      "Agent security",
+      "Authorization",
+      "Evidence gates",
+      "Fail-closed"
+    ],
+    "details": {
+      "useCase": "Keep detection, evidence, identity and execution authority separate when an AI agent proposes an action.",
+      "role": "Built the trust kernel and its independent evidence gate: scoped capability leases, durable approval, revocation and replay state, containment and compensation, and a protected evaluator for agent-written lessons.",
+      "stack": [
+        "Python",
+        "Evidence gates",
+        "Capability leases",
+        "Security testing"
+      ],
+      "progress": "Cortex 1.0 is a closure candidate. Core controls and independent gate evidence are recorded; final release acceptance awaits an independent frozen-SHA review. No production or enterprise-scale claim is made."
+    },
+    "exhibit": {
+      "action": "Inspect the kernel",
+      "instruction": "A model of the trust path from intent to an external action. Evidence can support a decision; it does not grant authority by itself.",
+      "cover": "assets/cortex-cover.webp",
+      "states": [
+        {
+          "label": "Trust path",
+          "image": "assets/cortex-cover.webp",
+          "alt": "A five-stage trust path runs from proposed action through evidence, identity and a scoped lease to an external action, with a decision kernel that fails closed.",
+          "text": "The kernel keeps detection, verification, identity and execution authority distinct. A missing or revoked trust state stops the action before it leaves the system."
+        }
+      ]
+    },
+    "inDevelopment": true
+  },
+  {
+    "id": "brand",
+    "title": "BRAND",
+    "category": "AI & Agents",
+    "status": "Prebuild core",
+    "summary": "Turn learning work into an evidence bundle that keeps AI assistance, human verification and authority separate.",
+    "tags": [
+      "Adaptive learning",
+      "Evidence design",
+      "Human verification",
+      "Rights governance"
+    ],
+    "details": {
+      "useCase": "Keep AI assistance, human verification, uncertainty and authority separate while a learner builds a defensible capability record.",
+      "role": "Built the in-memory evidence core and governance model: capability graph, evidence bundle, adaptive lifecycle, advisory review, interview defense, and source and rights controls.",
+      "stack": [
+        "Node.js",
+        "Domain contracts",
+        "Evidence invariants",
+        "Governance gates"
+      ],
+      "progress": "The dependency-free backend passes 45 tests and validates a synthetic evidence bundle. The learning corpus is not yet assembled; instructional freeze is on hold, and no live learner UI or production data is claimed."
+    },
+    "exhibit": {
+      "action": "Inspect the evidence loop",
+      "instruction": "A model of the learning loop and its evidence bundle. AI assistance is recorded; human verification and authority stay distinct.",
+      "cover": "assets/brand-cover.webp",
+      "states": [
+        {
+          "label": "Evidence loop",
+          "image": "assets/brand-cover.webp",
+          "alt": "Six learning stages circle an evidence bundle labelled supported, disputed and unknown.",
+          "text": "The loop records assistance and human verification alongside uncertainty. A structurally supported claim is still not mastery, certification or permission to publish."
         }
       ]
     },
@@ -176,7 +362,7 @@
         "KiCad",
         "Environmental simulation"
       ],
-      "progress": "The simulator, firmware and dashboard have recorded test runs. The next physical milestone is comparing cabinet sensor readings with an independent reference."
+      "progress": "A Phase 1 virtual release candidate covers weighing, physics, cold-conditioning, cost and dashboard checks (S01–S10). The next physical milestone is comparing cabinet sensor readings with an independent reference."
     },
     "exhibit": {
       "action": "Inspect the controller",
@@ -237,30 +423,58 @@
   },
   {
     "id": "agent-forge-academy",
-    "title": "Agent Forge Academy",
-    "status": "GitHub Adaptation",
+    "title": "AgentForge Academy",
+    "status": "Playable prototype",
     "category": "AI & Agents",
-    "remix": true,
-    "summary": "Build an agent handoff and watch a support ticket move through it.",
+    "summary": "Level up as an AI operator through short missions, quizzes, prompt builds, and a capstone agent forge.",
     "tags": [
-      "Agentic AI",
-      "Open Source",
-      "Gamified Learning"
+      "Gamified learning",
+      "AI operator skills",
+      "Prompt practice",
+      "Agent design"
     ],
     "details": {
-      "useCase": "A hands-on way to learn multi-agent design by playing through agent roles, handoffs, and monitoring.",
-      "role": "Adapted and customized the open-source base; reworked the agent flow and monitoring views for study.",
+      "useCase": "Turn AI-operator training into short, playable missions that build prompting, review and agent-design judgment.",
+      "role": "Built the local learning app: three modules, 22 quests and 85 lessons, with XP, streaks and badges, a prompt lab, focus timer, and a capstone agent forge with exportable specifications.",
       "stack": [
-        "Agentic AI",
-        "Multi-agent orchestration",
-        "TypeScript"
+        "Vanilla JavaScript",
+        "LocalStorage",
+        "Static HTML/CSS",
+        "Optional Claude bridge"
       ],
-      "progress": "Base repository recreated locally. Next: custom agent roles and a progress monitor."
+      "progress": "The playable build runs as a standalone SPA and saves progress in the browser. The optional Claude tutor bridge is not included in the portfolio copy. The current content covers AI foundations, workplace missions and agent design; physics and robotics are not part of this version."
+    },
+    "exhibit": {
+      "action": "Inspect the academy",
+      "instruction": "Step through captured screens from the local app, then open the playable build. Progress is saved in your browser.",
+      "cover": "assets/agentforge-cover.webp",
+      "states": [
+        {
+          "label": "Home",
+          "image": "assets/agentforge-home.webp",
+          "alt": "The AgentForge Academy home screen shows the next quest, a focus timer, overall progress and module cards.",
+          "text": "The home screen turns the next mission into a single next move, with XP, a daily streak and an ADHD-friendly focus timer."
+        },
+        {
+          "label": "Quest",
+          "image": "assets/agentforge-quest.webp",
+          "alt": "A quest lesson shows a concept card, a short explanation and a Got it button.",
+          "text": "Quests mix short concepts, quizzes, flip cards, prompt templates and build practice. Progress is saved locally."
+        },
+        {
+          "label": "Agent Forge",
+          "image": "assets/agentforge-forge.webp",
+          "alt": "The Agent Forge form asks for an agent name, task, boundaries, role, context, tone and uncertainty behavior.",
+          "text": "The capstone forge turns a real work task into a validated, exportable agent specification."
+        }
+      ]
     },
     "action": {
-      "label": "Run a handoff →",
-      "href": "#lab-agents"
-    }
+      "label": "Play the academy ↗",
+      "href": "agentforge/index.html",
+      "target": "_blank"
+    },
+    "inDevelopment": true
   },
   {
     "id": "career-search-assistant",

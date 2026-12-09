@@ -23,24 +23,6 @@ function siteLink(url) {
   return link;
 }
 const dialog = select('#details');
-function showNovaDesign() {
-  const title=element('h2','Nova Origins design preview');
-  title.id='detail-title';
-  const image=new Image();
-  image.src='assets/nova-frontend.webp';
-  image.alt='The Nova homepage shows three illustrated investigations side by side, from early galaxies through prehistoric Earth to an ancient settlement.';
-  image.width=1440;
-  image.height=922;
-  const fullSize=element('a','Open full-size design ↗','site-link');
-  fullSize.href=image.src;
-  fullSize.target='_blank';
-  fullSize.rel='noopener noreferrer';
-  select('#detail-body').replaceChildren(title,image,element('p','The Cosmos · Earth & Life · Human Origins & Civilizations'),fullSize);
-  dialog.classList.add('design-preview');
-  dialog.showModal();
-  dialog.scrollTop=0;
-}
-dialog.addEventListener('close',()=>dialog.classList.remove('design-preview'));
 function projectExhibit(project) {
   const {exhibit}=project;
   const section=element('section',undefined,'exhibit');
@@ -50,7 +32,8 @@ function projectExhibit(project) {
   choices.setAttribute('aria-label',exhibit.action);
   const result=element('div',undefined,'exhibit-result');
   result.setAttribute('role','status');
-  section.append(choices,result);
+  if (exhibit.states.length > 1) section.append(choices);
+  section.append(result);
 
   function selectState(index) {
     const state=exhibit.states[index];
@@ -61,6 +44,13 @@ function projectExhibit(project) {
       image.src=src;
       image.alt=state.alt || exhibit.alt;
       result.append(image);
+      if (exhibit.states.length === 1) {
+        const full=element('a','Open full-size diagram ↗','site-link');
+        full.href=src;
+        full.target='_blank';
+        full.rel='noopener noreferrer';
+        result.append(full);
+      }
     }
     if (state.context) result.append(element('small',state.context));
     result.append(element(exhibit.quote ? 'blockquote' : 'p',state.text));
@@ -84,6 +74,15 @@ function showProject(project) {
     ['Tools & methods', project.details.stack.join(' · ')],
     ['Progress & next steps', project.details.progress],
   ]) body.append(element('h3', label), element('p', description));
+  if (project.action && (project.action.href.startsWith('#') || project.action.target)) {
+    const action = element('a', project.action.label, 'button secondary dialog-action');
+    action.href = project.action.href;
+    if (project.action.target) {
+      action.target = project.action.target;
+      action.rel = 'noopener noreferrer';
+    }
+    body.append(action);
+  }
   if (project.url) {
     body.append(siteLink(project.url));
   }
@@ -92,6 +91,14 @@ function showProject(project) {
 }
 select('#close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
+  const anchor = event.target.closest('a[href^="#"]');
+  if (anchor) {
+    const target = document.getElementById(anchor.hash.slice(1));
+    const sameHash = anchor.hash === location.hash;
+    dialog.close();
+    if (sameHash) target?.scrollIntoView();
+    return;
+  }
   const box = dialog.getBoundingClientRect();
   if (event.target === dialog && (event.clientX < box.left || event.clientX > box.right ||
       event.clientY < box.top || event.clientY > box.bottom)) dialog.close();
@@ -100,8 +107,8 @@ dialog.addEventListener('click', event => {
 const filters = [
   ['All', () => true], ['AI & Agents', p => p.category === 'AI & Agents' || p.topics?.includes('AI & Agents')],
   ['Web Apps', p => p.category === 'Web Apps'], ['Mobile & desktop', p => ['Mobile app','Desktop app'].includes(p.category)],
+  ['Games', p => p.category === 'Games' || p.topics?.includes('Games')],
   ['In progress', p => p.inDevelopment || p.status === 'In Progress'],
-  ['Remixes', p => p.remix],
 ];
 function drawCatalog(label, predicate) {
   const grid = select('#projects');
@@ -121,26 +128,34 @@ function drawCatalog(label, predicate) {
     title.append(button(project.title, 'card-open', () => showProject(project)));
     const meta = element('div',undefined,'card-meta');
     meta.append(element('span',project.category,'category'));
-    if (project.exhibit) meta.append(element('span',project.status,'project-status'));
+    if (project.exhibit && !project.url) meta.append(element('span',project.status,'project-status'));
     if (project.url) meta.append(siteLink(project.url));
     inner.append(meta,title,element('p',project.summary));
 
     if (project.action) {
       const action = element('a',project.action.label,'card-action');
       action.href = project.action.href;
+      if (project.action.target) {
+        action.target = project.action.target;
+        action.rel = 'noopener noreferrer';
+      }
       inner.append(action);
     } else {
       inner.append(button((project.exhibit?.action || 'View case study')+' →','card-action',() => showProject(project)));
     }
     if (project.id === 'nova-origins') {
-      const preview=button('','nova-preview',showNovaDesign);
-      const strip=new Image();
-      strip.src='assets/nova-domains.webp';
-      strip.alt='';
-      strip.width=1000;
-      strip.height=196;
-      strip.loading='lazy';
-      preview.append(strip,element('span','Preview the upcoming design ↗'));
+      const preview=element('a',undefined,'nova-preview');
+      preview.href=project.url;
+      preview.target='_blank';
+      preview.rel='noopener noreferrer';
+      preview.setAttribute('aria-label','Open the current Nova Origins design');
+      const current=new Image();
+      current.src='assets/nova-current.webp';
+      current.alt='';
+      current.width=1400;
+      current.height=551;
+      current.loading='lazy';
+      preview.append(current,element('span','Open the live design ↗'));
       card.append(preview,inner);
     } else if (project.exhibit) {
       card.classList.add('showcase-card');
@@ -173,8 +188,6 @@ function drawPlate(container, id) {
     'agent-forge-academy':['#192e29','#a8d2a5'],
     'career-search-assistant':['#233144','#a4c9e7'],
     'ai-build-lab':['#372c3a','#e0b2d1'],
-    'hire-one':['#424632','#dfe2a4'],
-    'gooci':['#372b25','#e4bf9e'],
   };
   const [base,ink] = palette[id];
   const canvas = element('canvas');
@@ -213,21 +226,19 @@ function drawPlate(container, id) {
       for(let x=0;x<=840;x+=6) points.push([x,115+Math.sin(x/110+wave*.22)*Math.sin(x/220)*80]);
       line(points);
     }
-  } else if (id === 'hire-one') {
-    for(let col=0;col<5;col++) for(let row=0;row<3;row++){
-      ctx.globalAlpha=.3+(col+row)%3*.23;ctx.strokeRect(68+col*146,30+row*57,122,40);
-      ctx.fillRect(78+col*146,45+row*57,30+col*8,3);
-    }
   } else {
     for(let i=0;i<13;i++) {ctx.save();ctx.translate(420,115);ctx.rotate(i*.10);ctx.strokeRect(-132,-70,264,140);ctx.restore()}
   }
 }
 
 const skills = [
-  ['Agent orchestration','Adapting agent handoffs and monitoring views','agent-forge-academy'],
+  ['AI operator training','Gamified missions for prompting, review and agent design','agent-forge-academy'],
   ['Workflow automation','Connecting role matching with application tracking','career-search-assistant'],
   ['Research interfaces','Designing interactive views of observation data','nova-origins'],
   ['Prompt evaluation','Comparing prompts on practical business tasks','ai-build-lab'],
+  ['Playful product design','Building care loops with parent-approved rewards','quest-critters'],
+  ['Trust & evidence systems','Separating evidence from action authority','cortex'],
+  ['Learning evidence design','Keeping assistance, verification and authority distinct','brand'],
 ];
 for(const [name,description,id] of skills) {
   const project=byId.get(id);

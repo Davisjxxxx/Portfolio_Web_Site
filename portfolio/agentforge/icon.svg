@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1A1C23"/>
+      <stop offset="1" stop-color="#0A0A0C"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F59E0B"/>
+      <stop offset="1" stop-color="#2EC4B6"/>
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <rect width="256" height="256" rx="52" fill="url(#bg)"/>
+  <rect x="6" y="6" width="244" height="244" rx="48" fill="none" stroke="url(#glow)" stroke-width="3" opacity="0.6"/>
+  <g transform="translate(128 138)" filter="url(#shadow)">
+    <path d="M -48 -40 L 48 -40 L 32 40 L -32 40 Z" fill="url(#glow)" opacity="0.15"/>
+    <path d="M 0 -60 L 20 -20 L 60 -12 L 30 18 L 38 60 L 0 40 L -38 60 L -30 18 L -60 -12 L -20 -20 Z"
+          fill="url(#glow)"/>
+    <circle cx="0" cy="0" r="14" fill="#0A0A0C"/>
+    <text x="0" y="6" text-anchor="middle" font-family="sans-serif" font-size="20" fill="url(#glow)" font-weight="900">AF</text>
+  </g>
+  <text x="128" y="220" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#F8FAFC" font-weight="700" letter-spacing="2">ACADEMY</text>
+</svg>
