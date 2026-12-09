@@ -3,6 +3,7 @@ const missions = [
   {id:'lab-universe', name:'Universe theory', icon:'◉', project:'Universe Theory · physics exercise', title:'Double a black hole’s horizon', instruction:'A black hole with five solar masses has a horizon about 14.8 km in radius. Adjust the mass until the new horizon is twice as large.', link:['Explore Nova’s research program ↗','https://nova-origins.com/universe-cinematic/'], note:'This exercise uses the Schwarzschild model for a nonrotating, uncharged black hole.', render:theory},
   {id:'lab-workflow', name:'Workflow lab', icon:'⌁', project:'Hire One · workflow estimator', title:'Find time hiding in a task', instruction:'Set a weekly volume and handling time for a repeated task. Then change how many minutes a person still needs to review each result.', link:['Visit gethireone.com ↗','https://gethireone.com/'], note:'Illustrative estimate before setup, maintenance, and exceptions.', render:workflow},
   {id:'lab-agents', name:'Agent workshop', icon:'⤳', project:'AgentForge Academy · handoff sandbox', title:'Build a working handoff', instruction:'Route a sample support ticket. Add a reader, a classifier, and a router to the workbench in the order you want them to run. Test it and inspect the trace.', note:'Runs locally on a fixed example ticket. You can rebuild and replay the workflow.', render:agents},
+  {id:'lab-forge', name:'Gamified learning', icon:'⚔', project:'AgentForge Academy · micro-mission', title:'Level up with a micro-mission', instruction:'Answer the AgentForge question, earn XP, then open the full academy to continue the mission path.', note:'A portfolio micro-mission drawn from the local AgentForge Academy build. The full app saves progress in your browser.', render:forge},
   {id:'lab-critters', name:'Care loop', icon:'♡', project:'QuestCritter · family playtest', title:'Run a care loop that never punishes', instruction:'Meet Blue and choose a free care action. Then earn stars from a parent-approved quest, request a reward, and watch what happens while a grown-up decides.', note:'A local simulation of the family build’s care and reward rules. It resets when you reload.', render:critters},
   {id:'lab-lidar', name:'Lidar survey', icon:'⌖', project:'Ancient Civilizations · Maiden Castle', title:'Read a hillfort from a lidar survey', instruction:'Reveal the detector overlay across Maiden Castle. Then open the reference view and compare what the model proposes with what a reviewer marked.', note:'UK reference site. Detector candidates are model outputs, not confirmed discoveries.', render:lidar},
 ];
@@ -442,6 +443,74 @@ function lidar(stage,report) {
   function check() {
     if(seen.has('detector') && seen.has('reference')) report('Review complete. The detector follows the ramparts; the reference view shows where comparison agrees and where review is still needed.',true);
   }
+}
+function forge(stage,report) {
+  const bench=make('div',undefined,'forge-bench');
+  const head=make('div',undefined,'forge-head');
+  const icon=new Image();
+  icon.src='agentforge/icon.svg';
+  icon.alt='';
+  icon.width=42;
+  icon.height=42;
+  const title=make('div',undefined,'forge-title');
+  title.append(make('strong','AgentForge Academy'),make('small','Micro-mission 01 · AI operator'));
+  const xp=make('div','0 XP','forge-xp');
+  head.append(icon,title,xp);
+  const question=make('p','What best captures the modern productivity mindset with AI?','forge-question');
+  const options=make('div',undefined,'forge-options');
+  options.setAttribute('role','group');
+  options.setAttribute('aria-label','Choose an answer');
+  const choices=[
+    'Do more tasks per hour than you did before',
+    'Delegate routine work to AI; spend the saved time on judgment',
+    'Trust the AI output and move on',
+    'Replace juniors with AI to cut costs',
+  ];
+  let selected=-1, complete=false;
+  const feedback=make('p',undefined,'forge-feedback');
+  feedback.setAttribute('role','status');
+  const badge=make('span','✓ Micro-mission complete','forge-badge');
+  badge.hidden=true;
+  const buttons=choices.map((text,index)=>{
+    const button=action(text,()=>{
+      if(complete) return;
+      selected=index;
+      buttons.forEach((item,i)=>item.setAttribute('aria-pressed',String(i===index)));
+      buttons.forEach(item=>item.classList.remove('wrong'));
+      feedback.textContent='';
+      feedback.className='forge-feedback';
+      submit.disabled=false;
+    },'forge-option');
+    button.setAttribute('aria-pressed','false');
+    options.append(button);
+    return button;
+  });
+  const submit=action('Check answer',()=>{
+    if(selected<0) return;
+    buttons.forEach(item=>item.classList.remove('wrong'));
+    if(selected===1) {
+      complete=true;
+      buttons[1].classList.add('correct');
+      xp.textContent='30 XP';
+      badge.hidden=false;
+      feedback.className='forge-feedback good';
+      feedback.textContent='Exactly. Speed matters, but oversight matters more. You earned 30 XP.';
+      submit.disabled=true;
+      report('Micro-mission complete. The full AgentForge Academy continues from here.',true);
+    } else {
+      buttons[selected].classList.add('wrong');
+      feedback.className='forge-feedback bad';
+      feedback.textContent='Not quite. The point is not more output; it is moving saved time into judgment and oversight.';
+      report('Try again. Keep the human in the loop, then check the answer.');
+    }
+  },'forge-submit');
+  submit.disabled=true;
+  const link=make('a','Open the full academy ↗','site-link forge-link');
+  link.href='agentforge/index.html';
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  bench.append(head,question,options,submit,feedback,badge,link,make('small','From the local AgentForge Academy build.','forge-source'));
+  stage.append(bench);
 }
 missions.forEach(mount);
 
