@@ -1,5 +1,55 @@
 [
   {
+    "id": "ai-center-hub",
+    "title": "AI Center Hub",
+    "category": "AI & Agents",
+    "status": "Active development",
+    "summary": "A fully local, multi-model AI orchestration platform benchmarking four independently deployed language models against a 500-question evaluation suite to improve accuracy, reliability, computational efficiency and autonomous task delegation.",
+    "tags": [
+      "Local AI inference",
+      "Model orchestration",
+      "Evaluation engineering",
+      "Semantic verification",
+      "Adaptive routing"
+    ],
+    "details": {
+      "useCase": "Select and coordinate the right local model for a task based on measured performance, rather than relying on one model for every workload. Keep model execution and evaluation local.",
+      "role": "Designing and building the orchestration architecture, evaluation-driven optimization, automated regression testing, semantic verification and adaptive model routing. The goal is to delegate tasks to the most appropriate local model while making performance and reliability measurable.",
+      "stack": [
+        "Local LLM inference",
+        "Multi-model orchestration",
+        "Evaluation harness",
+        "Automated regression testing",
+        "Semantic verification",
+        "Adaptive model routing"
+      ],
+      "progress": "Benchmarking four independently deployed language models against a 500-question evaluation suite. The evaluation measures accuracy, reliability and computational efficiency to inform routing and autonomous task delegation. Active development and testing; benchmark results and production readiness have not yet been established."
+    },
+    "exhibit": {
+      "action": "Inspect the orchestration approach",
+      "instruction": "Explore the evaluation and routing approach behind the Hub. This is an architecture overview, not a live benchmark dashboard.",
+      "states": [
+        {
+          "label": "Local models",
+          "text": "Four independently deployed language models provide a local model pool. The orchestration layer coordinates model selection and task delegation."
+        },
+        {
+          "label": "Evaluate",
+          "text": "A shared 500-question evaluation suite compares models on the same tasks. Automated regression tests flag changes in accuracy or reliability as the system evolves."
+        },
+        {
+          "label": "Verify",
+          "text": "Semantic verification checks the meaning of a model's response against evaluation criteria, rather than relying solely on an exact text match."
+        },
+        {
+          "label": "Route",
+          "text": "Adaptive routing uses evaluation evidence to choose models for different tasks, balancing accuracy, reliability and computational efficiency."
+        }
+      ]
+    },
+    "inDevelopment": true
+  },
+  {
     "id": "nova-origins",
     "title": "Nova Origins",
     "status": "Website",

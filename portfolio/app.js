@@ -232,6 +232,7 @@ function drawPlate(container, id) {
 }
 
 const skills = [
+  ['AI orchestration & evaluation','Benchmarking local models, verifying responses and routing tasks','ai-center-hub'],
   ['AI operator training','Gamified missions for prompting, review and agent design','agent-forge-academy'],
   ['Workflow automation','Connecting role matching with application tracking','career-search-assistant'],
   ['Research interfaces','Designing interactive views of observation data','nova-origins'],
