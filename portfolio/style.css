@@ -61,6 +61,15 @@ h2 {font-size:clamp(31px,3.2vw,47px);font-weight:550;letter-spacing:-.052em;line
 .project-grid {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:15px}
 .card,.station,#skill-list {border:1px solid var(--line);background:var(--glass);box-shadow:var(--glass-edge);backdrop-filter:blur(4px);border-radius:16px}
 .card {position:relative;isolation:isolate;overflow:hidden;grid-column:span 4;display:flex;min-height:230px}
+.card[data-project="ai-center-hub"] {grid-column:span 12;min-height:0;border-color:#92c3d24d;background:linear-gradient(120deg,#24465c44,transparent 75%),var(--glass)}
+.card[data-project="ai-center-hub"] .card-inner {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"meta summary" "title summary" "action summary";column-gap:clamp(20px,4vw,60px);align-items:center}
+.card[data-project="ai-center-hub"] .card-meta {grid-area:meta}
+.card[data-project="ai-center-hub"] h3 {grid-area:title;font-size:clamp(30px,3vw,44px)}
+.card[data-project="ai-center-hub"] p {grid-area:summary;max-width:64ch;font-size:15px}
+.card[data-project="ai-center-hub"] .card-action {grid-area:action;margin-top:0;padding-top:4px}
+@media(max-width:650px) {
+  .card[data-project="ai-center-hub"] .card-inner {display:flex;align-items:flex-start}
+}
 .card[data-project="nova-origins"] {grid-column:span 6;min-height:285px}
 .card[data-project="hire-one"] {grid-column:span 6}
 .card[data-project="hire-one"] .showcase-cover {height:185px;object-position:50% 42%}
@@ -244,6 +253,7 @@ dialog{max-width:min(540px,92vw);max-height:85dvh;padding:30px;border:1px solid 
 }
 @media(max-width:950px) {
   .card[data-project] {grid-column:span 6}
+  .card[data-project="ai-center-hub"] {grid-column:span 12}
   .card[data-project="nova-origins"] {grid-column:span 12;min-height:215px}
   .card[data-project="ancient-civilizations"] {grid-column:span 12;flex-direction:column}
   .card[data-project="ancient-civilizations"] .showcase-cover {width:100%;height:210px;min-height:0;border-right:0;border-bottom:1px solid var(--line)}
