@@ -527,6 +527,43 @@
     "inDevelopment": true
   },
   {
+    "id": "nightstash",
+    "title": "Nightstash",
+    "status": "Live web app",
+    "category": "Web Apps",
+    "summary": "A nightly learning deck that adjusts its depth, explains how well a claim is supported, and revisits questions worth keeping.",
+    "details": {
+      "useCase": "Spend a short session exploring selected topics. When an idea is too advanced, ask for a simpler explanation and queue the prerequisite for another night.",
+      "role": "Built the card interface, topic and depth controls, confidence labels, and saved-question rotation.",
+      "stack": [
+        "JavaScript",
+        "Progressive Web App",
+        "Browser storage",
+        "Claude via configurable proxy"
+      ],
+      "progress": "The web app is live on GitHub Pages. New card generation requires a configured model connection. The examples use illustrative robotics cards."
+    },
+    "exhibit": {
+      "action": "Tour Nightstash",
+      "instruction": "See how a robotics idea moves from the nightly deck to a simpler explanation and a later revisit. The examples below are illustrative.",
+      "states": [
+        {
+          "label": "Choose a track",
+          "text": "Choose Robotics & Control on its own, or pair it with a related track such as Linear Algebra. Each track has its own depth."
+        },
+        {
+          "label": "Try a simpler explanation",
+          "text": "“Over my head” lowers the depth and asks for a plainer explanation. A named prerequisite can be queued for a future session."
+        },
+        {
+          "label": "Revisit a saved idea",
+          "text": "Save a card to the bench. An unresolved thread can come back alongside new cards in a later session."
+        }
+      ]
+    },
+    "url": "https://davisjxxxx.github.io/nightstash-app/"
+  },
+  {
     "id": "career-search-assistant",
     "title": "Career Search Assistant",
     "status": "Active Build",
